@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>वो लड़की ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;background:#130e1b;color:#fff0e6;
+ font-family:'Noto Serif Devanagari',serif;
+ min-height:100vh;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:linear-gradient(#1b102677,#130e1be8),
+ url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=85") center/cover;
+ animation:zoom 20s infinite alternate;
+}
+@keyframes zoom{to{transform:scale(1.1)}}
+header{
+ padding:18px;display:flex;justify-content:space-between;
+ align-items:center;color:#efc39f;font-size:12px;letter-spacing:2px;
+}
+button{
+ cursor:pointer;border:1px solid #ffffff55;
+ border-radius:30px;padding:10px 15px;
+ background:#ffffff12;color:white;font-family:inherit;
+}
+.progress{height:3px;background:#ffffff30}
+#bar{height:100%;width:20%;background:#efc39f;transition:.5s}
+main{
+ min-height:75vh;display:flex;align-items:center;
+ justify-content:center;padding:30px 20px;
+}
+.scene{
+ display:none;width:100%;max-width:900px;
+ grid-template-columns:1fr 1fr;gap:35px;align-items:center;
+}
+.scene.active{display:grid;animation:appear .8s ease}
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.photo-wrap{
+ padding:10px;border:1px solid #efc39f88;
+ border-radius:180px 180px 12px 12px;
+ background:#ffffff0b;
+ animation:float 5s ease-in-out infinite;
+ box-shadow:0 15px 50px #0008;
+}
+@keyframes float{
+ 50%{transform:translateY(-9px)}
+}
+.photo{
+ display:block;width:100%;height:380px;object-fit:cover;
+ border-radius:170px 170px 7px 7px;background:#302235;
+}
+.caption{text-align:center;color:#efc39f;font-size:12px;padding:12px}
+.poem{text-align:center}
+.tag{color:#efc39f;font-size:11px;letter-spacing:3px}
+h1{font-size:clamp(30px,5vw,48px);font-weight:500;line-height:1.5}
+.divider{width:55px;height:1px;background:#efc39f;margin:20px auto}
+.lines{font-size:clamp(16px,2vw,21px);line-height:2}
+.lines p{margin:0;animation:linein .8s both}
+.lines p:nth-child(2){animation-delay:.25s}
+.lines p:nth-child(3){animation-delay:.5s}
+.lines p:nth-child(4){animation-delay:.75s}
+@keyframes linein{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.note{color:#efc39f;font-size:13px;margin-top:20px;line-height:1.9}
+footer{
+ display:flex;justify-content:center;align-items:center;
+ flex-wrap:wrap;gap:9px;padding:20px 10px 35px;
+}
+#count{font-size:12px;color:#efc39f;padding:0 5px}
+.primary{background:#efc39f;color:#251522}
+.heart{
+ position:fixed;bottom:-30px;pointer-events:none;
+ color:#ffb5c8;animation:rise 7s linear forwards;
+}
+@keyframes rise{
+ to{transform:translateY(-110vh) rotate(35deg);opacity:0}
+}
+@media(max-width:650px){
+ main{padding:20px 22px}
+ .scene.active{grid-template-columns:1fr;gap:20px}
+ .photo-wrap{width:min(270px,85%);margin:auto}
+ .photo{height:280px}
+ h1{font-size:33px;margin:12px 0}
+ .lines{font-size:17px}
+ header{font-size:9px;letter-spacing:1px}
+ footer button{padding:10px 12px;font-size:12px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <span>♡ A STORY FROM MY HEART</span>
+ <span>
+  <button onclick="toggleMusic()" id="musicBtn">♫ Music OFF</button>
+  <button onclick="fullScreen()">⛶</button>
+ </span>
+</header>
+
+<div class="progress"><div id="bar"></div></div>
+<main id="story"></main>
+
+<footer>
+ <button onclick="change(-1)">← पीछे</button>
+ <span id="count">01 / 05</span>
+ <button class="primary" onclick="change(1)" id="next">आगे चलें →</button>
+ <button onclick="toggleAuto()" id="autoBtn">▶ Auto Play</button>
+</footer>
+
+<script>
+const data=[
+{
+ title:"वो लड़की…",
+ tag:"A LITTLE STORY",
+ photo:1,caption:"THE GIRL ♡",
+ lines:[
+ "एक लड़की थी… बड़ी सीधी-सादी सी,",
+ "चेहरे से मासूम, मगर गुस्से में",
+ "थोड़ी तूफ़ानी सी।"
+ ],
+ note:"कुछ लोग अलग होते हैं… और खास भी।"
+},
+{
+ title:"उसका दिल…",
+ tag:"HER CARING HEART",
+ photo:2,caption:"HER CARING SIDE ♡",
+ lines:[
+ "वो सिर्फ गुस्सा करने वाली नहीं थी,",
+ "किसी की फिक्र करना भी जानती थी।",
+ "अपनों की छोटी-छोटी बातों में,",
+ "अपना प्यार जताना जानती थी।"
+ ],
+ note:"उसकी परवाह हमेशा शब्दों में नहीं होती थी।"
+},
+{
+ title:"वो महसूस करती थी…",
+ tag:"HER EMPATHY",
+ photo:3,caption:"A HEART THAT FEELS ♡",
+ lines:[
+ "दूसरों के दर्द को समझना,",
+ "किसी उदास चेहरे को पढ़ लेना।",
+ "किसी की तकलीफ को अपना समझना,",
+ "शायद यही उसकी सबसे प्यारी बात थी।"
+ ],
+ note:"उसकी अच्छाई उसकी खूबसूरती से कहीं बढ़कर थी।"
+},
+{
+ title:"हमारी लड़ाइयाँ…",
+ tag:"OUR LITTLE FIGHTS",
+ photo:4,caption:"OUR MEMORIES ♡",
+ lines:[
+ "खूब लड़े… छोटी-छोटी बातों पर,",
+ "कभी उसकी ज़िद, कभी मेरा गुस्सा।",
+ "कई बार लगा गलती उसी की है,",
+ "कई बार मैं ही उसे समझ नहीं पाया।"
+ ],
+ note:"पर उसकी अच्छाई हमेशा नज़र आती थी।"
+},
+{
+ title:"वो बुरी नहीं थी… ❤️",
+ tag:"WHAT I TRULY FEEL",
+ photo:5,caption:"THE WAY I SEE HER ♡",
+ lines:[
+ "बस थोड़ी गुस्सैल, थोड़ी ज़िद्दी,",
+ "मगर दिल से बहुत अच्छी थी।",
+ "दूसरों की परवाह करने वाली,",
+ "और शायद खुद से भी ज़्यादा सच्ची थी।"
+ ],
+ note:"उसकी कमियों के बीच छिपी अच्छाई को देख पाना ही किसी को समझना है। ♡"
+}
+];
+
+const story=document.getElementById("story");
+let current=0,auto=false,autoTimer=null;
+let audio=null,music=false,musicTimer=null,chordNo=0;
+
+/* Try common file extensions automatically */
+function findPhoto(img,number){
+ const extensions=["jpg","jpeg","JPG","JPEG","png","PNG","webp","jfif"];
+ let i=0;
+
+ function tryNext(){
+  if(i>=extensions.length){
+   img.style.display="none";
+   const msg=document.createElement("div");
+   msg.style.cssText="padding:25px 8px;text-align:center;color:#ffd0bd;font-size:14px;line-height:2";
+   msg.innerHTML="📷 Photo "+number+" nahi mili.<br>Check filename and folder.";
+   img.parentElement.insertBefore(msg,img);
+   return;
+  }
+
+  const ext=extensions[i++];
+  const test=new Image();
+
+  test.onload=()=>{
+   img.src=test.src;
+   img.style.display="block";
+  };
+  test.onerror=tryNext;
+  test.src=encodeURIComponent(number)+"."+ext;
+ }
+
+ img.style.display="none";
+ tryNext();
+}
+
+function render(){
+ story.innerHTML="";
+ data.forEach((s,i)=>{
+  const section=document.createElement("section");
+  section.className="scene"+(i===current?" active":"");
+
+  const frame=document.createElement("div");
+  frame.className="photo-wrap";
+
+  const img=document.createElement("img");
+  img.className="photo";
+  img.alt="Photo "+s.photo;
+  frame.appendChild(img);
+
+  const cap=document.createElement("div");
+  cap.className="caption";
+  cap.textContent=s.caption;
+  frame.appendChild(cap);
+
+  const poem=document.createElement("div");
+  poem.className="poem";
+
+  const tag=document.createElement("div");
+  tag.className="tag";
+  tag.textContent=s.tag;
+
+  const title=document.createElement("h1");
+  title.textContent=s.title;
+
+  const divider=document.createElement("div");
+  divider.className="divider";
+
+  const lines=document.createElement("div");
+  lines.className="lines";
+  s.lines.forEach(line=>{
+   const p=document.createElement("p");
+   p.textContent=line;
+   lines.appendChild(p);
+  });
+
+  const note=document.createElement("div");
+  note.className="note";
+  note.textContent=s.note;
+
+  poem.append(tag,title,divider,lines,note);
+  section.append(frame,poem);
+  story.appendChild(section);
+
+  findPhoto(img,s.photo);
+ });
+
+ document.getElementById("bar").style.width=
+  ((current+1)/data.length*100)+"%";
+ document.getElementById("count").textContent=
+  String(current+1).padStart(2,"0")+" / "+data.length;
+ document.getElementById("next").textContent=
+  current===data.length-1?"फिर से देखें ↻":"आगे चलें →";
+}
+
+function change(step){
+ if(current===data.length-1 && step===1){
+  stopAuto();current=0;
+ }else{
+  current=(current+step+data.length)%data.length;
+ }
+ render();
+ if(auto)scheduleAuto();
+}
+
+function scheduleAuto(){
+ clearTimeout(autoTimer);
+ if(!auto)return;
+ autoTimer=setTimeout(()=>{
+  if(current<data.length-1)change(1);
+  else stopAuto();
+ },6500);
+}
+
+function toggleAuto(){
+ auto=!auto;
+ document.getElementById("autoBtn").textContent=
+  auto?"Ⅱ Pause":"▶ Auto Play";
+ if(auto)scheduleAuto();
+ else clearTimeout(autoTimer);
+}
+
+function stopAuto(){
+ auto=false;
+ clearTimeout(autoTimer);
+ document.getElementById("autoBtn").textContent="▶ Auto Play";
+}
+
+function fullScreen(){
+ if(!document.fullscreenElement)
+  document.documentElement.requestFullscreen?.();
+ else document.exitFullscreen?.();
+}
+
+/* Generated soft piano-like background tones */
+function playNote(freq){
+ if(!audio)return;
+ const osc=audio.createOscillator();
+ const gain=audio.createGain();
+ const now=audio.currentTime;
+ osc.type="sine";
+ osc.frequency.value=freq;
+ gain.gain.setValueAtTime(.0001,now);
+ gain.gain.exponentialRampToValueAtTime(.018,now+.08);
+ gain.gain.exponentialRampToValueAtTime(.0001,now+2.5);
+ osc.connect(gain);
+ gain.connect(audio.destination);
+ osc.start();
+ osc.stop(now+2.6);
+}
+
+const chords=[
+ [261.63,329.63,392],
+ [220,261.63,329.63],
+ [174.61,220,261.63],
+ [196,246.94,293.66]
+];
+
+function playChord(){
+ chords[chordNo%chords.length].forEach((f,i)=>{
+  setTimeout(()=>playNote(f),i*120);
+ });
+ chordNo++;
+}
+
+async function toggleMusic(){
+ if(music){
+  music=false;
+  clearInterval(musicTimer);
+  document.getElementById("musicBtn").textContent="♫ Music OFF";
+  return;
+ }
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC){alert("Audio supported nahi hai.");return}
+ audio=audio||new AC();
+ await audio.resume();
+ music=true;
+ playChord();
+ musicTimer=setInterval(playChord,3000);
+ document.getElementById("musicBtn").textContent="♫ Music ON";
+}
+
+/* Floating hearts */
+setInterval(()=>{
+ const h=document.createElement("div");
+ h.className="heart";
+ h.textContent=Math.random()>.5?"♡":"♥";
+ h.style.left=Math.random()*95+"vw";
+ h.style.fontSize=(14+Math.random()*18)+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),7000);
+},1500);
+
+/* Swipe on phones */
+let touchX=0;
+document.addEventListener("touchstart",e=>{
+ touchX=e.changedTouches[0].screenX;
+},{passive:true});
+document.addEventListener("touchend",e=>{
+ const dx=e.changedTouches[0].screenX-touchX;
+ if(Math.abs(dx)>60)change(dx<0?1:-1);
+},{passive:true});
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="ArrowRight")change(1);
+ if(e.key==="ArrowLeft")change(-1);
+});
+
+render();
+</script>
+</body>
+</html>
